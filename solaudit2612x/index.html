@@ -5,11 +5,11 @@
   <title>Bonk ($Bonk) — Official Site</title>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta property="og:title" content="Bonk">
-  <meta property="og:image" content="https://arweave.net/hQiPZOsRZXGXBJd_82PhVdlM_hACsT_q6wqwf5cSY7I">
+  <meta property="og:image" content="https://arweave.net/x">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --primary: #9945FF;
@@ -17,414 +17,51 @@
       --secondary: #14F195;
       --secondary-rgb: 20, 241, 149;
       --bg: #0a0008;
-      --surface: rgba(255,255,255,0.03);
-      --border: rgba(255,255,255,0.07);
+      --surface: rgba(255, 255, 255, 0.03);
+      --border: rgba(255, 255, 255, 0.07);
       --text: #f0f0f0;
-      --muted: rgba(240,240,240,0.5);
+      --muted: rgba(240, 240, 240, 0.5);
     }
-    html {
-      scroll-behavior: smooth;
-    }
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-    ::-webkit-scrollbar {
-      width: 5px;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: var(--primary);
-      border-radius: 3px;
-    }
-    body {
-      padding-top: 70px;
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Space Grotesk', sans-serif;
-      line-height: 1.75;
-    }
-    #navbar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 1000;
-      height: 70px;
-      background: rgba(5, 5, 8, 0.9);
-      backdrop-filter: blur(18px) saturate(160%);
-      -webkit-backdrop-filter: blur(18px) saturate(160%);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-      transition: box-shadow 0.3s ease;
-    }
-    #navbar.scrolled {
-      box-shadow: 0 1px 0 rgba(255,255,255,0.06), 0 4px 32px rgba(0,0,0,0.55);
-    }
-    .nav-inner {
-      max-width: min(1200px, 92vw);
-      margin: 0 auto;
-      padding: 0 24px;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      gap: 20px;
-    }
-    .nav-brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      flex-shrink: 0;
-      font-size: 16px;
-      font-weight: 800;
-      color: #fff;
-      letter-spacing: -0.02em;
-      white-space: nowrap;
-    }
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-shrink: 0;
-      margin-left: auto;
-    }
-    .nav-buy-btn {
-      display: inline-flex;
-      align-items: center;
-      padding: 9px 20px;
-      border-radius: 100px;
-      background: linear-gradient(135deg, var(--primary), var(--secondary));
-      color: #fff;
-      font-weight: 700;
-      font-size: 13px;
-      text-decoration: none;
-      white-space: nowrap;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-    }
-    .nav-buy-btn:hover {
-      opacity: 0.88;
-      transform: translateY(-1px);
-    }
-    .hamburger {
-      display: none;
-      background: none;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      color: #fff;
-      font-size: 17px;
-      cursor: pointer;
-      padding: 8px 11px;
-      border-radius: 8px;
-      line-height: 1;
-      transition: background 0.2s, border-color 0.2s;
-    }
-    .hamburger:hover {
-      background: rgba(255, 255, 255, 0.08);
-      border-color: rgba(255, 255, 255, 0.32);
-    }
-    .nav-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 999;
-      background: var(--bg, #06060a);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 32px;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease;
-      -webkit-transition: opacity 0.25s ease;
-    }
-    .nav-overlay.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-    .nav-overlay > a {
-      font-size: 22px;
-      font-weight: 700;
-      color: rgba(255, 255, 255, 0.82);
-      text-decoration: none;
-      transition: color 0.18s ease;
-    }
-    .nav-overlay > a:hover {
-      color: var(--primary);
-    }
-    .nav-overlay-close {
-      position: absolute;
-      top: 18px;
-      right: 20px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: rgba(255, 255, 255, 0.65);
-      font-size: 19px;
-      cursor: pointer;
-      border-radius: 8px;
-      padding: 7px 12px;
-      line-height: 1;
-      transition: background 0.2s, color 0.2s;
-    }
-    .nav-overlay-close:hover {
-      background: rgba(255, 255, 255, 0.13);
-      color: #fff;
-    }
-    .nav-overlay-divider {
-      width: 44px;
-      height: 1px;
-      background: rgba(255, 255, 255, 0.12);
-    }
-    .nav-overlay-buy {
-      padding: 14px 38px;
-      border-radius: 100px;
-      background: linear-gradient(135deg, var(--primary), var(--secondary));
-      color: #fff;
-      font-weight: 700;
-      font-size: 16px;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-    /* MOBILE BREAKPOINT — hamburger shown, nav-right hidden */
-    @media(max-width:768px){
-      .nav-right{display:none!important}
-      .hamburger{display:flex!important;align-items:center;justify-content:center;margin-left:auto}
-    }
-    /* REVEAL ANIMATION — safe: starts visible, JS adds hidden state only when IO is available */
-    .rv{transition:opacity 0.6s ease,transform 0.6s ease}
-    .rv.h{opacity:0;transform:translateY(22px)}
-    .rv.h[data-d="1"]{transition-delay:0.1s}
-    .rv.h[data-d="2"]{transition-delay:0.2s}
-    .rv.h[data-d="3"]{transition-delay:0.32s}
-    .rv.in{opacity:1!important;transform:none!important}
-
-    /* Button styles */
-    .btn-primary,.btn-ghost{
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-      padding:14px 32px;
-      border-radius:8px;
-      font-size:clamp(14px,1.1vw,16px);
-      font-weight:700;
-      text-decoration:none;
-      cursor:pointer;
-      transition:opacity 0.18s,transform 0.18s;
-      white-space:nowrap;
-      letter-spacing:0.02em;
-    }
-    .btn-primary{
-      background:var(--primary);
-      color:#fff;
-    }
-    .btn-primary:hover{
-      opacity:0.88;
-      transform:translateY(-2px);
-    }
-    .btn-ghost{
-      border:1.5px solid rgba(var(--primary-rgb),0.55);
-      color:var(--primary);
-      background:rgba(var(--primary-rgb),0.06);
-    }
-    .btn-ghost:hover{
-      background:rgba(var(--primary-rgb),0.13);
-      border-color:rgba(var(--primary-rgb),0.85);
-    }
-
-    .hero {
-      position: relative;
-      overflow: hidden;
-      min-height: 100svh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .hero-bg {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden;
-    }
-    .hero-content {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 1200px;
-      padding: clamp(40px,8vw,80px) clamp(24px,5vw,80px);
-      text-align: center;
-    }
-    .hero-content h1 {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(90px,15vw,180px);
-      line-height: 1.1;
-      letter-spacing: -0.02em;
-      background: linear-gradient(to right, var(--primary), var(--secondary));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: glitch 5s infinite;
-    }
-    @keyframes glitch {
-      0%, 100% { clip-path: inset(0 0 0 0); }
-      10% { clip-path: inset(5% 0 0 0); }
-      20% { clip-path: inset(0 5% 0 0); }
-      30% { clip-path: inset(0 0 5% 0); }
-      40% { clip-path: inset(0 0 0 5%); }
-      50% { clip-path: inset(5% 0 0 5%); }
-    }
-    .hero-bg div {
-      position: absolute;
-      width: 100px;
-      height: 100px;
-      background: rgba(var(--primary-rgb), 0.07);
-    }
-    .hero-bg .yellow {
-      background: rgba(255, 224, 0, 0.07);
-    }
-    .hero-bg div:nth-child(1) { top: 10%; left: 10%; }
-    .hero-bg div:nth-child(2) { top: 30%; right: 20%; }
-    .hero-bg div:nth-child(3) { bottom: 20%; left: 25%; }
-    .hero-bg div:nth-child(4) { bottom: 10%; right: 10%; }
-    .hero-bg div:nth-child(5) { top: 60%; left: 50%; }
-
-    .cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      justify-content: center;
-      margin-top: 32px;
-    }
-
-    section {
-      padding: clamp(120px,16vw,200px) 0;
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 40px;
-      align-items: center;
-    }
-
-    .pull-quote {
-      font-size: 50px;
-      opacity: 0.2;
-      font-family: 'Comic Sans MS', cursive;
-    }
-
-    .stat-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 32px;
-      text-align: center;
-    }
-
-    .stat-card {
-      border: 2px solid rgba(var(--primary-rgb), 0.7);
-      padding: 32px;
-      border-radius: 12px;
-    }
-
-    .stat-number {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 80px;
-      color: var(--primary);
-    }
-
-    .stat-label {
-      font-family: 'Comic Sans MS', cursive;
-      font-size: 10px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-    }
-
-    .steps-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 24px;
-    }
-
-    .step {
-      position: relative;
-      text-align: center;
-      padding: 20px;
-      background: var(--surface);
-      border-radius: 8px;
-    }
-
-    .step-number {
-      position: absolute;
-      top: 0;
-      left: 0;
-      font-size: 120px;
-      opacity: 0.08;
-      line-height: 1;
-    }
-
-    .step-description {
-      position: relative;
-      z-index: 1;
-      font-size: 16px;
-    }
-
-    .community-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 24px;
-      text-align: center;
-    }
-
-    .community-placeholder {
-      color: var(--muted);
-      pointer-events: none;
-    }
-
-    .contract-card {
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 32px;
-      background: var(--surface);
-      backdrop-filter: blur(20px);
-      box-shadow: 0 0 0 1px rgba(var(--primary-rgb),0.18), 0 0 80px rgba(var(--primary-rgb),0.08), 0 24px 48px rgba(0,0,0,0.4);
-      border-radius: 8px;
-      text-align: center;
-    }
-
-    .contract-label {
-      font-size: 10px;
-      letter-spacing: 0.22em;
-      color: var(--primary);
-      text-transform: uppercase;
-    }
-
-    .contract-address {
-      font-family: monospace;
-      font-size: clamp(10px, 1.4vw, 13px);
-      word-break: break-all;
-      margin: 16px 0;
-      user-select: all;
-    }
-
-    .warning-pill {
-      display: inline-block;
-      background: rgba(255, 224, 0, 0.1);
-      color: #ffe000;
-      padding: 4px 12px;
-      font-size: 11px;
-      border-radius: 50px;
-      margin-top: 12px;
-    }
-
-    footer {
-      text-align: center;
-      padding: 28px 24px;
-      font-size: 13px;
-      color: rgba(255, 255, 255, 0.35);
-    }
-
+    html { scroll-behavior: smooth; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 3px; }
+    body { background: var(--bg); color: var(--text); font-family: 'Space Grotesk', sans-serif; padding-top: 70px; }
+    h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(90px, 15vw, 180px); line-height: 1.1; }
+    h2 { font-size: clamp(38px, 5.5vw, 62px); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; text-align: center; }
+    section { padding: clamp(120px, 16vw, 200px) 0; position: relative; }
+    .hero { overflow: hidden; min-height: 100vh; display: flex; align-items: center; justify-content: center; position: relative; }
+    .hero-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+    .hero-content { position: relative; z-index: 1; text-align: center; padding: clamp(40px, 8vw, 80px) clamp(24px, 5vw, 80px); }
+    .hero h1 { background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; overflow: hidden; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin-top: 32px; }
+    .btn-primary, .btn-ghost { display: inline-flex; align-items: center; justify-content: center; padding: 14px 32px; border-radius: 8px; font-size: clamp(14px, 1.1vw, 16px); font-weight: 700; text-decoration: none; cursor: pointer; transition: opacity 0.18s, transform 0.18s; white-space: nowrap; letter-spacing: 0.02em; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { opacity: 0.88; transform: translateY(-2px); }
+    .btn-ghost { border: 1.5px solid rgba(var(--primary-rgb), 0.55); color: var(--primary); background: rgba(var(--primary-rgb), 0.06); }
+    .btn-ghost:hover { background: rgba(var(--primary-rgb), 0.13); border-color: rgba(var(--primary-rgb), 0.85); }
+    #navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; height: 70px; background: rgba(5, 5, 8, 0.9); backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%); border-bottom: 1px solid rgba(255, 255, 255, 0.07); transition: box-shadow 0.3s ease; }
+    #navbar.scrolled { box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06), 0 4px 32px rgba(0, 0, 0, 0.55); }
+    .nav-inner { max-width: min(1200px, 92vw); margin: 0 auto; padding: 0 24px; height: 100%; display: flex; align-items: center; gap: 20px; }
+    .nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0; font-size: 16px; font-weight: 800; color: #fff; letter-spacing: -0.02em; white-space: nowrap; }
+    .nav-right { display: flex; align-items: center; gap: 12px; flex-shrink: 0; margin-left: auto; }
+    .nav-icon { color: rgba(255, 255, 255, 0.5); font-size: 17px; text-decoration: none; line-height: 1; transition: color 0.2s ease; }
+    .nav-icon:hover { color: #fff; }
+    .nav-buy-btn { display: inline-flex; align-items: center; padding: 9px 20px; border-radius: 100px; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; font-weight: 700; font-size: 13px; text-decoration: none; white-space: nowrap; transition: opacity 0.2s ease, transform 0.2s ease; }
+    .nav-buy-btn:hover { opacity: 0.88; transform: translateY(-1px); }
+    .hamburger { display: none; background: none; border: 1px solid rgba(255, 255, 255, 0.18); color: #fff; font-size: 17px; cursor: pointer; padding: 8px 11px; border-radius: 8px; line-height: 1; transition: background 0.2s, border-color 0.2s; }
+    .hamburger:hover { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.32); }
+    .nav-overlay { position: fixed; inset: 0; z-index: 999; background: var(--bg, #06060a); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 32px; opacity: 0; pointer-events: none; transition: opacity 0.25s ease; -webkit-transition: opacity 0.25s ease; }
+    .nav-overlay.open { opacity: 1; pointer-events: auto; }
+    .nav-overlay>a { font-size: 22px; font-weight: 700; color: rgba(255, 255, 255, 0.82); text-decoration: none; transition: color 0.18s ease; }
+    .nav-overlay>a:hover { color: var(--primary); }
+    .nav-overlay-close { position: absolute; top: 18px; right: 20px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14); color: rgba(255, 255, 255, 0.65); font-size: 19px; cursor: pointer; border-radius: 8px; padding: 7px 12px; line-height: 1; transition: background 0.2s, color 0.2s; }
+    .nav-overlay-close:hover { background: rgba(255, 255, 255, 0.13); color: #fff; }
+    .nav-overlay-divider { width: 44px; height: 1px; background: rgba(255, 255, 255, 0.12); }
+    .nav-overlay-buy { padding: 14px 38px; border-radius: 100px; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; font-weight: 700; font-size: 16px; text-decoration: none; white-space: nowrap; }
+    .rv { transition: opacity 0.6s ease, transform 0.6s ease; }
+    .rv.h { opacity: 0; transform: translateY(22px); }
+    .rv.in { opacity: 1 !important; transform: none !important; }
     @media(max-width:768px){
       body{padding-top:70px!important}
       section{padding:clamp(64px,12vw,100px) 0!important}
@@ -445,166 +82,179 @@
   </style>
 </head>
 <body>
-  <nav id="navbar">
-    <div class="nav-inner">
-      <a href="#" class="nav-brand">
-        <img src="https://arweave.net/hQiPZOsRZXGXBJd_82PhVdlM_hACsT_q6wqwf5cSY7I" id="navbar-logo" width="36" height="36" alt="" style="border-radius:50%;object-fit:cover;flex-shrink:0">
-        <span>Bonk</span>
-      </a>
-      <div class="nav-right">
-        <a href="https://jup.ag/swap/SOL-DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263" target="_blank" rel="noopener" class="nav-buy-btn">Buy $Bonk</a>
-      </div>
-      <button class="hamburger" id="hamburger" aria-label="Open menu">
-        <i class="fa-solid fa-bars"></i>
-      </button>
+
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-brand">
+      <img src="https://arweave.net/x" width="36" height="36" alt="" style="border-radius:50%;object-fit:cover;flex-shrink:0" id="navbar-logo">
+      <span>Bonk</span>
+    </a>
+    <div class="nav-right">
+      <a href="https://jup.ag/swap/SOL-DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263" target="_blank" rel="noopener" class="nav-buy-btn">Buy $Bonk</a>
     </div>
-  </nav>
-  <div class="nav-overlay" id="navOverlay">
-    <button class="nav-overlay-close" id="navClose"><i class="fa-solid fa-xmark"></i></button>
-    <a href="#about">About</a>
-    <a href="#tokenomics">Tokenomics</a>
-    <a href="#how-to-buy">How to Buy</a>
-    <a href="#community">Community</a>
-    <div class="nav-overlay-divider"></div>
-    <a href="https://jup.ag/swap/SOL-DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263" target="_blank" rel="noopener" class="nav-overlay-buy">Buy $Bonk</a>
+    <button class="hamburger" id="hamburger" aria-label="Open menu">
+      <i class="fa-solid fa-bars"></i>
+    </button>
   </div>
+</nav>
+<div class="nav-overlay" id="navOverlay">
+  <button class="nav-overlay-close" id="navClose"><i class="fa-solid fa-xmark"></i></button>
+  <a href="#about">THE LORE</a>
+  <a href="#tokenomics">CERTIFIED NUMBERS</a>
+  <a href="#how-to-buy">INSTRUCTIONS ser</a>
+  <a href="#community">Community</a>
+  <div class="nav-overlay-divider"></div>
+  <a href="https://jup.ag/swap/SOL-DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263" target="_blank" rel="noopener" class="nav-overlay-buy">Buy $Bonk</a>
+</div>
 
-  <section class="hero" id="hero">
-    <div class="hero-bg" aria-hidden="true">
-      <div></div><div class="yellow"></div><div></div><div class="yellow"></div><div></div>
+<section class="hero" id="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <div style="position:absolute;width:300px;height:300px;background-color:rgba(153,69,255,0.07);top:20%;left:10%;transform:rotate(45deg);"></div>
+    <div style="position:absolute;width:250px;height:250px;background-color:rgba(20,241,149,0.07);top:40%;right:15%;transform:rotate(-45deg);"></div>
+    <div style="position:absolute;width:200px;height:200px;background-color:rgba(153,69,255,0.07);bottom:25%;left:5%;transform:rotate(20deg);"></div>
+    <div style="position:absolute;width:180px;height:180px;background-color:rgba(20,241,149,0.07);bottom:10%;right:25%;transform:rotate(-30deg);"></div>
+  </div>
+  <div class="hero-content">
+    <img src="https://arweave.net/x" width="64" alt="Bonk Logo" id="hero-logo" style="position:absolute;top:20px;left:20px;">
+    <div style="font-size:10px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--primary);">Bonk · SOLANA</div>
+    <h1>$Bonk — the meme lord's choice</h1>
+    <div class="hero-actions">
+      <a href="https://jup.ag/swap/SOL-DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263" target="_blank" rel="noopener" class="btn-primary">Buy $Bonk</a>
+      <a href="#community" class="btn-ghost">Join Community</a>
     </div>
-    <div class="hero-content">
-      <img src="https://arweave.net/hQiPZOsRZXGXBJd_82PhVdlM_hACsT_q6wqwf5cSY7I" id="hero-logo" width="64" height="64" alt="" style="border-radius:50%;object-fit:cover;flex-shrink:0;position:absolute;top:20px;left:20px">
-      <div style="font-size:10px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--primary);margin-bottom:10px">$Bonk · SOLANA</div>
-      <h1>Bonk Inu Token</h1>
-      <div class="cta-row">
-        <a href="https://jup.ag/swap/SOL-DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263" target="_blank" rel="noopener" class="btn-primary">Buy $Bonk</a>
-        <a href="#community" class="btn-ghost">Join Community</a>
-      </div>
-    </div>
-  </section>
+  </div>
+</section>
 
-  <section id="about" class="rv">
-    <div class="about-grid">
-      <div>
-        <h2 style="text-align:center;font-family:'Bebas Neue';font-size:clamp(38px,5.5vw,62px);font-weight:800;line-height:1.1;letter-spacing:-0.02em;margin-bottom:20px;">THE LORE</h2>
-        <p style="text-align:center;color:var(--muted)">The Official Bonk Inu token is here to disrupt the meme world. With its unique approach and community spirit, Bonk is all about fun and engagement. Join the chaos and be part of something memorable.</p>
+<section id="about" class="rv">
+  <div class="container" style="max-width:min(1200px,92vw);margin:0 auto;padding:0 clamp(20px,4vw,40px);">
+    <h2>The Lore</h2>
+    <div class="about-grid" style="display:flex;align-items:center;gap:40px;">
+      <div style="flex:1;">
+        <p style="font-size:16px;line-height:1.75;--muted">Born out of chaos, Bonk is the ultimate meme token that embraces the wild and unpredictable nature of the crypto world. It's not just a token; it's an experience. Probably nothing, but then again, probably everything. Join the frenzy, or just watch as we go to the moon. NGMI? Definitely not us.</p>
       </div>
-      <div class="pull-quote" style="text-align:center;">"ser, this is probably nothing"</div>
-    </div>
-  </section>
-
-  <section id="tokenomics" class="rv">
-    <h2 style="text-align:center;font-family:'Bebas Neue';font-size:clamp(38px,5.5vw,62px);font-weight:800;line-height:1.1;letter-spacing:-0.02em;margin-bottom:40px;">CERTIFIED NUMBERS</h2>
-    <div class="stat-grid">
-      <div class="stat-card">
-        <div class="stat-number" data-count="87994251052554">0</div>
-        <div class="stat-label">Total Supply</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-number">0%</div>
-        <div class="stat-label">Tax</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-number">100%</div>
-        <div class="stat-label">Community Owned</div>
+      <div style="flex:1;text-align:center;">
+        <blockquote style="font-size:50px;opacity:0.2;">"Meme to the moon"</blockquote>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="how-to-buy" class="rv">
-    <h2 style="text-align:center;font-family:'Bebas Neue';font-size:clamp(38px,5.5vw,62px);font-weight:800;line-height:1.1;letter-spacing:-0.02em;margin-bottom:40px;">INSTRUCTIONS ser</h2>
-    <div class="steps-row">
-      <div class="step">
-        <div class="step-number">1</div>
-        <div class="step-description">Get SOL — Buy on Coinbase, Binance, or Kraken</div>
+<section id="tokenomics" class="rv">
+  <div class="container" style="max-width:min(1200px,92vw);margin:0 auto;padding:0 clamp(20px,4vw,40px);">
+    <h2>Certified Numbers</h2>
+    <div class="stat-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:40px;">
+      <div style="text-align:center;padding:40px;background:var(--surface);border:2px solid rgba(var(--primary-rgb),0.2);border-radius:8px;">
+        <div style="font-size:80px;line-height:1.1;" data-count="0">0</div>
+        <div style="font-size:10px;letter-spacing:0.22em;color:var(--primary);text-transform:uppercase;">Total Supply</div>
       </div>
-      <div class="step">
-        <div class="step-number">2</div>
-        <div class="step-description">Create Wallet — <a href="https://phantom.app" target="_blank">Phantom</a> or <a href="https://solflare.com" target="_blank">Solflare</a></div>
+      <div style="text-align:center;padding:40px;background:var(--surface);border:2px solid rgba(var(--primary-rgb),0.2);border-radius:8px;">
+        <div style="font-size:80px;line-height:1.1;">0%</div>
+        <div style="font-size:10px;letter-spacing:0.22em;color:var(--primary);text-transform:uppercase;">Tax</div>
       </div>
-      <div class="step">
-        <div class="step-number">3</div>
-        <div class="step-description">Open Jupiter — <a href="https://jup.ag" target="_blank">jup.ag</a>, connect wallet</div>
-      </div>
-      <div class="step">
-        <div class="step-number">4</div>
-        <div class="step-description">Swap for $Bonk — paste contract, swap SOL</div>
+      <div style="text-align:center;padding:40px;background:var(--surface);border:2px solid rgba(var(--primary-rgb),0.2);border-radius:8px;">
+        <div style="font-size:80px;line-height:1.1;">Community</div>
+        <div style="font-size:10px;letter-spacing:0.22em;color:var(--primary);text-transform:uppercase;">Owned</div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="community" class="rv">
-    <h2 style="text-align:center;font-family:'Bebas Neue';font-size:clamp(50px,8vw,100px);font-weight:800;line-height:1.1;letter-spacing:-0.02em;margin-bottom:40px;">THE SQUAD</h2>
-    <div class="community-grid">
-      <div class="community-placeholder">Coming Soon</div>
-      <div class="community-placeholder">Coming Soon</div>
+<section id="how-to-buy" class="rv">
+  <div class="container" style="max-width:min(1200px,92vw);margin:0 auto;padding:0 clamp(20px,4vw,40px);">
+    <h2>Instructions ser</h2>
+    <div class="steps-row" style="display:flex;align-items:flex-start;gap:40px;">
+      <div style="flex:1;position:relative;padding:20px;">
+        <div style="font-size:120px;position:absolute;top:0;left:0;opacity:0.08;">1</div>
+        <p style="font-size:16px;line-height:1.75;">Get SOL — Buy on Coinbase, Binance, or Kraken</p>
+      </div>
+      <div style="flex:1;position:relative;padding:20px;">
+        <div style="font-size:120px;position:absolute;top:0;left:0;opacity:0.08;">2</div>
+        <p style="font-size:16px;line-height:1.75;">Create Wallet — <a href="https://phantom.app" target="_blank" style="color:var(--primary);">Phantom</a> or <a href="https://solflare.com" target="_blank" style="color:var(--primary);">Solflare</a></p>
+      </div>
+      <div style="flex:1;position:relative;padding:20px;">
+        <div style="font-size:120px;position:absolute;top:0;left:0;opacity:0.08;">3</div>
+        <p style="font-size:16px;line-height:1.75;">Open Jupiter — <a href="https://jup.ag" target="_blank" style="color:var(--primary);">jup.ag</a>, connect wallet</p>
+      </div>
+      <div style="flex:1;position:relative;padding:20px;">
+        <div style="font-size:120px;position:absolute;top:0;left:0;opacity:0.08;">4</div>
+        <p style="font-size:16px;line-height:1.75;">Swap for $Bonk — paste contract, swap SOL</p>
+      </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="ca" class="rv">
-    <div class="contract-card">
-      <div class="contract-label">CONTRACT ADDRESS</div>
-      <div class="contract-address">DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263</div>
-      <button id="copyBtn" style="background:none;border:none;color:var(--primary);cursor:pointer;">Copy</button>
-      <div class="warning-pill">⚠ Always verify the CA before swapping</div>
+<section id="community" class="rv">
+  <div class="container" style="max-width:min(1200px,92vw);margin:0 auto;padding:0 clamp(20px,4vw,40px);">
+    <h2 style="font-size:clamp(50px,8vw,100px);">Community</h2>
+    <div style="display:flex;justify-content:center;gap:24px;margin-top:40px;">
+      <a href="#" class="btn-ghost" style="pointer-events:none;color:rgba(255,255,255,0.5);text-decoration:line-through;">Coming Soon</a>
+      <a href="#" class="btn-ghost" style="pointer-events:none;color:rgba(255,255,255,0.5);text-decoration:line-through;">Coming Soon</a>
     </div>
-  </section>
+  </div>
+</section>
 
-  <footer>
-    Proudly Built by <a href="https://solauncher.org" target="_blank" rel="noopener" style="color:#9945FF;font-weight:700;text-decoration:none">Solauncher</a>
-  </footer>
+<section id="ca" class="rv">
+  <div style="max-width:680px;margin:0 auto;padding:40px;background:var(--surface);backdrop-filter:blur(20px);border-radius:12px;box-shadow:0 0 0 1px rgba(var(--primary-rgb),0.18), 0 0 80px rgba(var(--primary-rgb),0.08), 0 24px 48px rgba(0,0,0,0.4);">
+    <div style="font-size:10px;letter-spacing:0.22em;color:var(--primary);text-transform:uppercase;text-align:center;margin-bottom:8px;">CONTRACT ADDRESS</div>
+    <p style="font-family:monospace;font-size:clamp(10px,1.4vw,13px);word-break:break-all;text-align:center;user-select:text;">DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263</p>
+    <button id="copyBtn" style="display:block;margin:10px auto 0;padding:8px 16px;border:none;border-radius:8px;background:var(--primary);color:#fff;cursor:pointer;font-size:13px;">Copy Address</button>
+    <div style="text-align:center;margin-top:16px;font-size:12px;color:#ffe000;">⚠ Always verify the CA before swapping</div>
+  </div>
+</section>
 
-  <script defer>
-    // ① NAV — paste this block EXACTLY, IDs must match HTML: hamburger / navOverlay / navClose
-    (function(){
-      var h=document.getElementById('hamburger');
-      var o=document.getElementById('navOverlay');
-      var c=document.getElementById('navClose');
-      if(h&&o&&c){
-        h.onclick=function(){o.classList.add('open')};
-        c.onclick=function(){o.classList.remove('open')};
-        o.querySelectorAll('a').forEach(function(a){a.onclick=function(){o.classList.remove('open')}});
-      }
-      window.addEventListener('scroll',function(){
-        var n=document.getElementById('navbar');
-        if(n)n.classList.toggle('scrolled',window.scrollY>60);
+<footer style="text-align:center;padding:28px 24px;font-size:13px;color:rgba(255,255,255,0.35)">Proudly Built by <a href="https://solauncher.org" target="_blank" rel="noopener" style="color:#9945FF;font-weight:700;text-decoration:none">Solauncher</a></footer>
+
+<script defer>
+// ① NAV — paste this block EXACTLY, IDs must match HTML: hamburger / navOverlay / navClose
+(function(){
+  var h=document.getElementById('hamburger');
+  var o=document.getElementById('navOverlay');
+  var c=document.getElementById('navClose');
+  if(h&&o&&c){
+    h.onclick=function(){o.classList.add('open')};
+    c.onclick=function(){o.classList.remove('open')};
+    o.querySelectorAll('a').forEach(function(a){a.onclick=function(){o.classList.remove('open')}});
+  }
+  window.addEventListener('scroll',function(){
+    var n=document.getElementById('navbar');
+    if(n)n.classList.toggle('scrolled',window.scrollY>60);
+  });
+})();
+
+// ② SCROLL REVEAL — safe pattern that NEVER causes blank pages
+// CSS must include: .rv{transition:opacity 0.6s ease,transform 0.6s ease} .rv.h{opacity:0;transform:translateY(22px)} .rv.in{opacity:1!important;transform:none!important}
+(function(){
+  var els=document.querySelectorAll('.rv');
+  if(!els.length)return;
+  if('IntersectionObserver' in window){
+    els.forEach(function(el){el.classList.add('h')});
+    var ob=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){e.target.classList.remove('h');e.target.classList.add('in');ob.unobserve(e.target)}
       });
-    })();
+    },{threshold:0.07,rootMargin:'0px 0px -30px 0px'});
+    els.forEach(function(el){ob.observe(el)});
+  }else{
+    els.forEach(function(el){el.classList.add('in')});
+  }
+})();
 
-    // ② SCROLL REVEAL — safe pattern that NEVER causes blank pages
-    // CSS must include: .rv{transition:opacity 0.6s ease,transform 0.6s ease} .rv.h{opacity:0;transform:translateY(22px)} .rv.in{opacity:1!important;transform:none!important}
-    (function(){
-      var els=document.querySelectorAll('.rv');
-      if(!els.length)return;
-      if('IntersectionObserver' in window){
-        els.forEach(function(el){el.classList.add('h')});
-        var ob=new IntersectionObserver(function(entries){
-          entries.forEach(function(e){
-            if(e.isIntersecting){e.target.classList.remove('h');e.target.classList.add('in');ob.unobserve(e.target)}
-          });
-        },{threshold:0.07,rootMargin:'0px 0px -30px 0px'});
-        els.forEach(function(el){ob.observe(el)});
-      }else{
-        els.forEach(function(el){el.classList.add('in')});
-      }
-    })();
+// ③ COUNTER — data-count="N" on stat number elements
+document.querySelectorAll('[data-count]').forEach(function(el){
+  new IntersectionObserver(function(entries){
+    if(entries[0].isIntersecting){
+      var t=+el.dataset.count,d=1400,s=performance.now();
+      (function tick(){var p=Math.min((performance.now()-s)/d,1),e=p<.5?2*p*p:1-(Math.pow(-2*p+2,2)/2);el.textContent=Math.round(e*t).toLocaleString();if(p<1)requestAnimationFrame(tick)})();
+    }
+  },{threshold:0.4}).observe(el);
+});
 
-    // ③ COUNTER — data-count="N" on stat number elements
-    document.querySelectorAll('[data-count]').forEach(function(el){
-      new IntersectionObserver(function(entries){
-        if(entries[0].isIntersecting){
-          var t=+el.dataset.count,d=1400,s=performance.now();
-          (function tick(){var p=Math.min((performance.now()-s)/d,1),e=p<.5?2*p*p:1-(Math.pow(-2*p+2,2)/2);el.textContent=Math.round(e*t).toLocaleString();if(p<1)requestAnimationFrame(tick)})();
-        }
-      },{threshold:0.4}).observe(el);
-    });
+// ④ CA COPY
+(function(){var cb=document.getElementById('copyBtn');if(cb)cb.onclick=function(){navigator.clipboard.writeText('DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263').then(function(){var o=cb.innerHTML;cb.innerHTML='✓ Copied!';cb.style.color='#22c55e';setTimeout(function(){cb.innerHTML=o;cb.style.color=''},2000)})};})();
 
-    // ④ CA COPY
-    (function(){var cb=document.getElementById('copyBtn');if(cb)cb.onclick=function(){navigator.clipboard.writeText('DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263').then(function(){var o=cb.innerHTML;cb.innerHTML='✓ Copied!';cb.style.color='#22c55e';setTimeout(function(){cb.innerHTML=o;cb.style.color=''},2000)})};})();
+// ⑤ IMAGE FALLBACK — hides broken logo images gracefully (onerror attributes are stripped by the server)
+(function(){var PFALLBACK='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KICAgIDxjaXJjbGUgY3g9IjUwIiBjeT0iNTAiIHI9IjUwIiBmaWxsPSIjOTk0NUZGIi8+CiAgICA8dGV4dCB4PSI1MCIgeT0iNzAiIGZvbnQtc2l6ZT0iNTUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPvCfmoA8L3RleHQ+CiAgPC9zdmc+';['navbar-logo','hero-logo'].forEach(function(id){var img=document.getElementById(id);if(!img)return;img.addEventListener('error',function(){if(id==='hero-logo'){img.src=PFALLBACK}else{img.style.display='none'}});});})();
+</script>
 
-    // ⑤ IMAGE FALLBACK — hides broken logo images gracefully (onerror attributes are stripped by the server)
-    (function(){var PFALLBACK='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KICAgIDxjaXJjbGUgY3g9IjUwIiBjeT0iNTAiIHI9IjUwIiBmaWxsPSIjOTk0NUZGIi8+CiAgICA8dGV4dCB4PSI1MCIgeT0iNzAiIGZvbnQtc2l6ZT0iNTUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPvCfmoA8L3RleHQ+CiAgPC9zdmc+';['navbar-logo','hero-logo'].forEach(function(id){var img=document.getElementById(id);if(!img)return;img.addEventListener('error',function(){if(id==='hero-logo'){img.src=PFALLBACK}else{img.style.display='none'}});});})();
-  </script>
 </body>
 </html>
